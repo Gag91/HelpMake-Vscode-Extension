@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.0] - 2026-12-18
+
+### Added
+- **HelpMake Activity Bar & Tree View**: Added a sidebar view displaying action buttons (`Build`, `Run Tests`, `Clean`, `New File`) and a nested folders and files tree listing all `HelpMake.txt` and `*.helpmake` files alongside their parsed `Config:` targets.
+- **CLI Integration & Commands**: Added commands and inline file actions to build (`hm -b`), build individual or all configs (`--config`, `--config-all`), run tests (`--test`), check syntax (`--check`), clean (`--clean`), and scaffold a boilerplate `HelpMake.txt`.
+- **Live Diagnostics (Error Squiggles)**: Added automatic validation via `hm --check` on file open and save, highlighting syntax errors and `"Did you mean?"` suggestions directly in the editor and Problems panel.
+- **Autocomplete & Inline Documentation**: Added IntelliSense completion items with descriptions for all blocks (`Config`, `Dependency`, `Task`, `List`, `For`, `Set`), fields, compilers, output kinds, and platform conditionals (`win:`, `linux:`, `mac:`, etc.).
+- **Extension Settings**: Added `helpmake.build_arguments` to pass custom CLI flags during builds.
+
+
+### Changed
+- File selection CLI flag updated to `-f=<filename>`.
+- Tree view item actions now render as clean inline toolbar icons.
+
 ## [1.1.0] - 2026-10-21
 
 ### Added
