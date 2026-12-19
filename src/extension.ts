@@ -210,6 +210,15 @@ export function activate(context: vscode.ExtensionContext) {
         provider.refresh();
     });
 
+    const openFileCmd = vscode.commands.registerCommand('helpmake.openFile', async (item: HelpMakeItem) => {
+        if (!item?.targetPath) {
+            return;
+        }
+
+        const doc = await vscode.workspace.openTextDocument(item.targetPath);
+        await vscode.window.showTextDocument(doc);
+    });
+
     const refreshCmd = vscode.commands.registerCommand('helpmake.refresh', () => provider.refresh());
     const treeView = vscode.window.registerTreeDataProvider('helpmakeView', provider);
     const watcher = vscode.workspace.createFileSystemWatcher('**/{*.helpmake,HelpMake.txt}');
@@ -266,7 +275,8 @@ export function activate(context: vscode.ExtensionContext) {
         checkFileCmd,
         diagnosticCollection,
         onSave,
-        onOpen);
+        onOpen,
+        openFileCmd);
 }
 
 export function deactivate() {}
