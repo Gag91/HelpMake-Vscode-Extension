@@ -219,6 +219,33 @@ export function activate(context: vscode.ExtensionContext) {
         await vscode.window.showTextDocument(doc);
     });
 
+    const buildAndRun = vscode.commands.registerCommand('helpmake.buildAndRun', (item: HelpMakeItem) => {
+        if (item?.targetPath) {
+            runHelpMake([ '-b', '--run', `-f="${item.targetPath}"` ], path.dirname(item.targetPath));
+        }
+    })
+
+    const hoverProvider = vscode.languages.registerHoverProvider('helpmake', {
+        provideHover(document, position) {
+            const range = document.getWordRangeAtPosition(position);
+            if (!range) {
+                return;
+            }
+
+            const word = document.getText(range) as keyof typeof DOCS;
+            const info = DOCS[word];
+            if (!info) {
+                return;
+            }
+
+            const md = new vscode.MarkdownString();
+            md.appendMarkdown(`**${word}** *(${info.detail})*\n\n`);
+            md.appendMarkdown(info.doc);
+
+            return new vscode.Hover(md, range);
+        }
+    });
+
     const refreshCmd = vscode.commands.registerCommand('helpmake.refresh', () => provider.refresh());
     const treeView = vscode.window.registerTreeDataProvider('helpmakeView', provider);
     const watcher = vscode.workspace.createFileSystemWatcher('**/{*.helpmake,HelpMake.txt}');
@@ -276,7 +303,8 @@ export function activate(context: vscode.ExtensionContext) {
         diagnosticCollection,
         onSave,
         onOpen,
-        openFileCmd);
+        openFileCmd,
+        hoverProvider);
 }
 
 export function deactivate() {}
@@ -305,36 +333,13 @@ class HelpMakeProvider implements vscode.TreeDataProvider<vscode.TreeItem> {
 
     async getChildren(element?: vscode.TreeItem): Promise<vscode.TreeItem[]> {
         if (!element) {
-            const buildBtn = new vscode.TreeItem('Build');
-            buildBtn.iconPath = new vscode.ThemeIcon('play');
-            buildBtn.command = {command : 'helpmake.build', title : 'Build'};
-
-            const testBtn = new vscode.TreeItem('Run Tests');
-            testBtn.iconPath = new vscode.ThemeIcon('beaker');
-            testBtn.command = {command : 'helpmake.test', title : 'Run Tests'};
-
-            const cleanBtn = new vscode.TreeItem('Clean');
-            cleanBtn.iconPath = new vscode.ThemeIcon('trash');
-            cleanBtn.command = {command : 'helpmake.clean', title : 'Clean'};
-
-            const newFileBtn = new vscode.TreeItem('New File');
-            newFileBtn.iconPath = new vscode.ThemeIcon('new-file');
-            newFileBtn.command = {command : 'helpmake.new_file', title : 'New File'};
-
-            const configsGroup = new HelpMakeItem('Configs', vscode.TreeItemCollapsibleState.Expanded, 'configsRoot');
-            configsGroup.iconPath = new vscode.ThemeIcon('symbol-namespace');
-
-            return [ buildBtn, testBtn, cleanBtn, newFileBtn, configsGroup ];
+            return this.getPathItems();
         }
-        if (element instanceof HelpMakeItem) {
-            if (element.type === 'configsRoot') {
-                return this.getPathItems();
-            }
 
+        if (element instanceof HelpMakeItem) {
             if (element.type === 'folder' && element.targetPath) {
                 return this.getFolderChildren(element.targetPath);
             }
-
             if (element.type === 'file' && element.targetPath) {
                 return this.getFileConfigs(element.targetPath);
             }

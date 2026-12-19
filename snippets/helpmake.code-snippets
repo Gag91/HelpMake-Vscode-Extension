@@ -1,0 +1,36 @@
+{
+    "Config Block": {
+        "prefix": "config",
+        "body": [
+            "Config: ${1:app} {",
+            "\tOutput: build/${1:app}",
+            "\tKind: ${2|executable,static,shared|}",
+            "\tInputFiles {",
+            "\t\t${3:src/**/*.cpp}",
+            "\t}",
+            "}"
+        ],
+        "description": "Insert a HelpMake Config block"
+    },
+    "Dependency Block": {
+        "prefix": "dep",
+        "body": [
+            "Dependency: ${1:name} {",
+            "\tGit: \"${2:https://github.com}\"",
+            "\tTag: \"${3:v1.0.0}\"",
+            "}"
+        ],
+        "description": "Insert a Git Dependency block"
+    },
+    "Task Block": {
+        "prefix": "task",
+        "body": [
+            "Task: ${1:task_name} {",
+            "\tCheck: ${2:input.txt}",
+            "\tGenerate: ${3:output.txt}",
+            "\t${4:echo running task}",
+            "}"
+        ],
+        "description": "Insert a cached Task block"
+    }
+}

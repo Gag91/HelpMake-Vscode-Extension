@@ -42,20 +42,33 @@
         "commands": [
             {
                 "command": "helpmake.build",
-                "title": "HelpMake: Build",
+                "title": "Build",
+                "category": "HelpMake",
                 "icon": "$(play)"
             },
             {
                 "command": "helpmake.test",
-                "title": "HelpMake: Run Tests"
+                "title": "Run Tests",
+                "category": "HelpMake",
+                "icon": "$(beaker)"
             },
             {
                 "command": "helpmake.clean",
-                "title": "HelpMake: Clean"
+                "title": "Clean",
+                "category": "HelpMake",
+                "icon": "$(trash)"
             },
             {
                 "command": "helpmake.new_file",
-                "title": "HelpMake: New File"
+                "title": "New File",
+                "category": "HelpMake",
+                "icon": "$(new-file)"
+            },
+            {
+                "command": "helpmake.refresh",
+                "title": "Refresh",
+                "category": "HelpMake",
+                "icon": "$(refresh)"
             },
             {
                 "command": "helpmake.buildAllInFile",
@@ -81,6 +94,11 @@
                 "command": "helpmake.openFile",
                 "title": "Open File",
                 "icon": "$(go-to-file)"
+            },
+            {
+                "command": "helpmake.buildAndRun",
+                "title": "Build and run",
+                "icon": "$(debug-alt)"
             }
         ],
         "menus": {
@@ -106,9 +124,41 @@
                     "group": "1_build@1"
                 },
                 {
-                    "command": "helpmake.check",
+                    "command": "helpmake.buildAndRun",
                     "when": "view == helpmakeView && viewItem == helpmakeFile",
                     "group": "1_build@2"
+                },
+                {
+                    "command": "helpmake.check",
+                    "when": "view == helpmakeView && viewItem == helpmakeFile",
+                    "group": "1_build@3"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "helpmake.build",
+                    "when": "view == helpmakeView",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "helpmake.test",
+                    "when": "view == helpmakeView",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "helpmake.new_file",
+                    "when": "view == helpmakeView",
+                    "group": "navigation@3"
+                },
+                {
+                    "command": "helpmake.clean",
+                    "when": "view == helpmakeView",
+                    "group": "navigation@4"
+                },
+                {
+                    "command": "helpmake.refresh",
+                    "when": "view == helpmakeView",
+                    "group": "navigation@5"
                 }
             ],
             "editor/title": [
@@ -116,6 +166,28 @@
                     "command": "helpmake.build",
                     "when": "editorLangId == helpmake",
                     "group": "navigation"
+                },
+                {
+                    "command": "helpmake.test",
+                    "when": "editorLangId == helpmake",
+                    "group": "navigation"
+                }
+            ],
+            "explorer/context": [
+                {
+                    "command": "helpmake.build",
+                    "when": "resourceFilename == HelpMake.txt || resourceExtname == .helpmake",
+                    "group": "1_helpmake@1"
+                },
+                {
+                    "command": "helpmake.test",
+                    "when": "resourceFilename == HelpMake.txt || resourceExtname == .helpmake",
+                    "group": "1_helpmake@2"
+                },
+                {
+                    "command": "helpmake.check",
+                    "when": "resourceFilename == HelpMake.txt || resourceExtname == .helpmake",
+                    "group": "1_helpmake@3"
                 }
             ]
         },
@@ -136,6 +208,12 @@
                 }
             ]
         },
+        "viewsWelcome": [
+            {
+                "view": "helpmakeView",
+                "contents": "No HelpMake.txt or .helpmake files found in this workspace.\n[Create HelpMake.txt](command:helpmake.new_file)\nTo get started, click the button above to generate a starter build configuration."
+            }
+        ],
         "languages": [
             {
                 "id": "helpmake",
@@ -157,6 +235,26 @@
                 "language": "helpmake",
                 "scopeName": "source.helpmake",
                 "path": "./syntaxes/helpmake.tmLanguage.json"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "helpmake.build",
+                "key": "ctrl+shift+b",
+                "mac": "cmd+shift+b",
+                "when": "editorLangId == helpmake"
+            },
+            {
+                "command": "helpmake.test",
+                "key": "ctrl+shift+t",
+                "mac": "cmd+shift+t",
+                "when": "editorLangId == helpmake"
+            }
+        ],
+        "snippets": [
+            {
+                "language": "helpmake",
+                "path": "./snippets/helpmake.code-snippets"
             }
         ]
     },
