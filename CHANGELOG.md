@@ -3,16 +3,16 @@
 ## [2.0.0] - 2026-12-18
 
 ### Added
-- **HelpMake Activity Bar & Tree View**: Added a sidebar view displaying action buttons (`Build`, `Run Tests`, `Clean`, `New File`) and a nested folders and files tree listing all `HelpMake.txt` and `*.helpmake` files alongside their parsed `Config:` targets.
-- **CLI Integration & Commands**: Added commands and inline file actions to build (`hm -b`), build individual or all configs (`--config`, `--config-all`), run tests (`--test`), check syntax (`--check`), clean (`--clean`), and scaffold a boilerplate `HelpMake.txt`.
+- **HelpMake Activity Bar & Tree View**: Added a sidebar view with header toolbar actions (`Build`, `Run Tests`, `New File`, `Clean`, `Refresh`), a welcome screen button (`Create HelpMake.txt`) for empty workspaces, and a nested folders and files tree listing all `HelpMake.txt` and `*.helpmake` files alongside their parsed `Config:` targets.
+- **CLI Integration & Inline File Actions**: Added commands, inline row buttons (`Open File`, `Build File`, `Run Tests`), and right-click context menu actions (`Build All Configs`, `Build and Run`, `Check File`) to build (`hm -b`), build individual or all configs (`--config`, `--config-all`), run tests (`--test`), check syntax (`--check`), clean (`--clean`), and scaffold a boilerplate `HelpMake.txt`.
 - **Live Diagnostics (Error Squiggles)**: Added automatic validation via `hm --check` on file open and save, highlighting syntax errors and `"Did you mean?"` suggestions directly in the editor and Problems panel.
-- **Autocomplete & Inline Documentation**: Added IntelliSense completion items with descriptions for all blocks (`Config`, `Dependency`, `Task`, `List`, `For`, `Set`), fields, compilers, output kinds, and platform conditionals (`win:`, `linux:`, `mac:`, etc.).
+- **Hover Documentation & Autocomplete**: Added mouse-hover documentation popups and IntelliSense completion items for all blocks (`Config`, `Dependency`, `Task`, `List`, `For`, `Set`), fields, compilers, output kinds, and platform conditionals (`win:`, `linux:`, `mac:`, etc.).
+- **Code Snippets**: Added snippets for `config`, `dep-git`, `dep-path`, `task`, `set`, `for`, and `hooks` (`PreBuild`/`PostBuild`).
 - **Extension Settings**: Added `helpmake.build_arguments` to pass custom CLI flags during builds.
-
 
 ### Changed
 - File selection CLI flag updated to `-f=<filename>`.
-- Tree view item actions now render as clean inline toolbar icons.
+- Tree view item actions organized into clean inline icons and grouped context menu sections.
 
 ## [1.1.0] - 2026-10-21
 
