@@ -4,7 +4,7 @@
     "icon": "icon.png",
     "displayName": "HelpMake",
     "description": "HelpMake Build System Extension",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "repository": {
         "type": "git",
         "url": "https://github.com/Gag91/HelpMake-Vscode-Extension"
