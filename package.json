@@ -227,6 +227,13 @@
                 "filenames": [
                     "HelpMake.txt"
                 ],
+                "filenamePatterns": [
+                    "HelpMake.*"
+                ],
+                "icon": {
+                    "light": "./media/helpmake-ext.png",
+                    "dark": "./media/helpmake-ext.png"
+                },
                 "configuration": "./language-configuration.json"
             }
         ],
